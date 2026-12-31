@@ -1,0 +1,13 @@
+{
+  "runs": 12,
+  "by_status": {
+    "completed": 1,
+    "needs_input": 2,
+    "blocked": 5,
+    "unresolved": 2,
+    "timed_out": 1,
+    "failed": 1
+  },
+  "tool_attempts": 7,
+  "total_latency_ms": 401.9
+}

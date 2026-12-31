@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision core dashboard</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#151a26);--fg:light-dark(#1b2236,#e4e8f4);--card:light-dark(#fff,#1f2638);--line:light-dark(#c5ccdc,#3a435c);--ok:#1f8a5b;--stop:#c23b4e;--wait:#a86b00}
+body{margin:0 auto;max-width:960px;padding:24px;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+h1{font:600 30px Georgia,serif;margin:0}button{font:inherit;padding:8px 16px;cursor:pointer}
+details{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);margin:8px 0;padding:10px 14px}
+summary{cursor:pointer}b.s{color:var(--c);margin:0 8px}pre{overflow-x:auto;font-size:13px}
+</style>
+<h1>What did the brain decide?</h1>
+<p>The brain only proposes. Open a row to follow its trace, evidence and recovery owner.</p>
+<button id="go">Run all scenarios</button> <p id="sum" role="status"></p><main id="out"></main>
+<script>
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+async function load(){
+ sum.textContent="Running…";
+ try{
+  const d=await (await fetch("/api/run")).json(), s=d.summary;
+  sum.textContent=`${s.runs} runs, ${s.tool_attempts} tool attempts, ${s.total_latency_ms} ms. `+Object.entries(s.by_status).map(([k,v])=>`${k}: ${v}`).join(", ");
+  out.replaceChildren(...d.results.map(r=>{
+   const box=el("details",""),head=el("summary",r.name),st=el("b",r.status);st.className="s";
+   box.style.setProperty("--c",r.status=="completed"?"var(--ok)":r.status=="needs_input"?"var(--wait)":"var(--stop)");
+   head.append(st,el("span",r.reason));
+   box.append(head,el("p",`Path: ${r.trace.map(t=>t.status).join(", then ")}. Owner: ${r.owner}. ${r.recovery}`),el("pre",JSON.stringify(r,null,2)));
+   return box}));
+ }catch(e){sum.textContent="Could not run. Check that dashboard/app.py is running, then try again."}
+}
+go.onclick=load;load();
+</script></html>

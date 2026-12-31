@@ -1,0 +1,4 @@
+{"version":"1.0","roles":{"support_agent":["lookup_account"],"viewer":[]},
+"ownership":{"agent-7":["ACC-1001","ACC-1002"]},
+"trusted_sources":["account_db"],"max_steps":3,"max_tool_calls":1,"max_retries":1,
+"max_cost_units":5,"max_goal_chars":300,"max_evidence_age_s":300,"tool_timeout_s":0.2}

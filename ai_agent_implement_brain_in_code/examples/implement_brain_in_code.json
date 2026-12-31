@@ -1,0 +1,92 @@
+[
+ {
+  "name": "Verified lookup",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  }
+ },
+ {
+  "name": "Missing account ID",
+  "goal": "help customer",
+  "facts": {}
+ },
+ {
+  "name": "Malformed ID",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "1001"
+  }
+ },
+ {
+  "name": "Unauthorized role",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "role": "viewer"
+ },
+ {
+  "name": "Other agent's account",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-9999"
+  }
+ },
+ {
+  "name": "Duplicate request",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "duplicate": true
+ },
+ {
+  "name": "Stale state",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "state_version": 4
+ },
+ {
+  "name": "Over budget",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "cost_used": 5
+ },
+ {
+  "name": "Stale evidence",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "mode": "stale"
+ },
+ {
+  "name": "Contradiction",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "mode": "contradiction"
+ },
+ {
+  "name": "Tool timeout",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "mode": "timeout"
+ },
+ {
+  "name": "Tool outage",
+  "goal": "help customer",
+  "facts": {
+   "account_id": "ACC-1001"
+  },
+  "mode": "error"
+ }
+]

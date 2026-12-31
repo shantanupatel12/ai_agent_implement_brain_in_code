@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "./reports/defect_demo.py", line 6, in <module>
+    assert got == "ask_for_account_id", f"DEFECT: empty account_id produced {got!r}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DEFECT: empty account_id produced 'lookup_account'
+exit=1
